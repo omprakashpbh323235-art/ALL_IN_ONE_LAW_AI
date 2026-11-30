@@ -67,7 +67,7 @@ else:
     with col3:
         if st.button("⚖️  वकील साहब", use_container_width=True): st.session_state.current_portal = "वकील"; st.rerun()
     with col4:
-        if st.button("🏆 30 test qusions", use_container_width=True): st.session_state.current_portal = "क्विज़"; st.rerun()
+        if st.button("🏆 30 अभ्यास प्रश्न", use_container_width=True): st.session_state.current_portal = "क्विज़"; st.rerun()
 
     st.divider()
 
@@ -138,7 +138,7 @@ st.divider()
 # 1. खुलने-बंद होने वाला बुलेटिन बोर्ड
 with st.expander("📢 आवश्यक जानकारी (देखने के लिए क्लिक करें)"):
     st.info("""
-    💡 **ज्ञान बढ़ाने के लिए 30 DPP क्विज़ अवश्य खेलें।** यह भारतीय न्याय का ऐप  है जिसे 15 वर्षीय युवा ने बनाया है। 
+    💡 **ज्ञान बढ़ाने के लिए 30 DPP क्विज़ अवश्य खेलें।** यह भारतीय न्याय का ऐप  है  
     
      **यह ऐप किस प्रकार चलता है?**
     ➡️ शुरुआत में आपको अपना नाम डालना है। नाम डालने के बाद, आप जिस हिसाब से सवाल पूछना चाहते हैं—जैसे **आम नागरिक के हिसाब से** , **पुलिस के हिसाब से**  या  वकील के हिसाब से — यह एआई (AI) आपको बिल्कुल उसी रूप में सटीक जवाब देगा । आपकी पसंदीदा भाषा में (13 भाषा)।
