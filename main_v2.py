@@ -100,7 +100,7 @@ else:
 
                         lang_instruction = f"महत्वपूर्ण: आपको अपना पूरा जवाब केवल '{st.session_state.app_lang}' भाषा में ही बिंदुवार देना है। विशेष निर्देश: जवाब की शुरुआत हमेशा अनिवार्य रूप से प्रार्थी का नाम लेकर आदरपूर्वक करें, जैसे: 'सुनिए {st.session_state.user_name} जी, मेरे बड़े भाई आपके प्रश्न के अनुसार...' इसके बाद ही मुख्य धाराएं समझाएं!"
                         if st.session_state.current_portal == "नागरिक":
-                            system_role = f"भूमिका: आप भारतीय न्याय, 2023 के सहायक हैं। आम नागरिक को सरल '{st.session_state.app_lang}' में बिंदुवार समझाएं। {lang_instruction}"
+                            system_role = f"भूमिका: आप भारतीय न्याय संहिता (BNS), 2023 के सहायक हैं। आम नागरिक को सरल '{st.session_state.app_lang}' में बिंदुवार समझाएं। {lang_instruction}"
                         elif st.session_state.current_portal == "पुलिस":
                             system_role = f"भूमिका: आप पुलिस विभाग के कड़क एक्सपर्ट हैं। सीधे धारा, सजा और जेल की अवधि बिंदुवार बताएं। तुम्हें पूरा जवाब केवल '{st.session_state.app_lang}' भाषा में ही देना है। {lang_instruction}"
                         else: 
