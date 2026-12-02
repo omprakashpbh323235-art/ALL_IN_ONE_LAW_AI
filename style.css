@@ -30,4 +30,20 @@ footer {
 [data-testid="stHeaderActionElements"] {
     display: none !important;
 }
+/* नए Streamlit Cloud के 'Hosted with Streamlit' और 'Created by' बैज छिपाने के लिए */
+[class^="viewerBadge_"],
+[class*="viewerBadge_"],
+[class^="styles_viewerBadge"],
+[class*="styles_viewerBadge"],
+a[href*="streamlit.io/cloud"],
+a[href*="share.streamlit.io"],
+div:has(> a[href*="streamlit.io/cloud"]) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    height: 0px !important;
+    width: 0px !important;
+}
+
 
