@@ -12,12 +12,6 @@ import bunker_store
 import quiz_bunker
 import ai_config
 
-# =====================================================================
-# 👑 ALL IN ONE LAW AI - OFFICIAL WORKSPACE VERSION 110.0
-# =====================================================================
-# 🧠 ENGINE: GEMINI 3.5 FLASH & ORIGINAL INSTANT VOICE ENGINE
-# 🔐 SHIELD: 4 BUTTONS GRID, NO DISCLAIMER CONFLICT, AUDIO 100% OK
-# =====================================================================
 
 if "search_count" not in st.session_state: st.session_state.search_count = 0
 if "unlocked" not in st.session_state: st.session_state.unlocked = False
@@ -25,11 +19,13 @@ if "current_portal" not in st.session_state: st.session_state.current_portal = "
 
 bunker_store.init_storage()
 st.set_page_config(page_title="ALL IN ONE LAW AI", page_icon="⚖️", layout="centered")
+if os.path.exists("style.css"):
+    with open("style.css", encoding="utf-8") as f:
+        st.markdown(f"<style>{f.read()}</style>", unsafe_allow_html=True)
 
-# 🎨 प्रीमियम डार्क थीम सीएसएस कवच
+
 st.markdown("<style>html, body, .stApp, .stAppViewContainer, .main, [data-testid='stAppViewContainer'], .stMainViewContainer, .stAppHeader { background-color: #070A13 !important; color: white !important; overscroll-behavior-y: contain !important; overscroll-behavior: contain !important; overflow-y: auto !important; touch-action: pan-x pan-y !important; -webkit-overflow-scrolling: touch !important; } ::-webkit-scrollbar { display: none !important; width: 0px !important; background: transparent !important; } .block-container { padding-top: 1.5rem !important; padding-bottom: 5rem !important; max-width: 100% !important; padding-left: 1rem !important; padding-right: 1rem !important; } hr { border-top: 1px solid #1E293B !important; margin: 15px 0 !important; } textarea { background-color: #1E293B !important; color: white !important; font-size: 16px !important; font-weight: bold !important; } .bns-card { background-color: #111827; padding: 15px; border-radius: 12px; border: 1px solid #1E293B; margin-top: 5px; margin-bottom: 5px; } .ai-response-box { background-color: #1E293B !important; padding: 20px !important; border-radius: 10px !important; border-left: 5px solid #10B981 !important; color: #FFFFFF !important; font-size: 16px !important; margin-top: 15px !important; line-height: 1.6 !important; } .fixed-disclaimer { position: relative !important; width: 100%; background-color: #111827; color: #94A3B8; text-align: justify; padding: 15px; font-size: 11px; border-top: 2px solid #EF4444; margin-top: 40px; line-height: 1.5; } .stButton>button { width: 100% !important; margin-top: 5px !important; margin-bottom: 5px !important; } .vip-audio-box { background: linear-gradient(135deg, #1E293B 0%, #111827 100%) !important; padding: 15px !important; border-radius: 12px !important; border: 1px solid #10B981 !important; margin-top: 15px !important; text-align: center !important; box-shadow: 0px 4px 15px rgba(16, 185, 129, 0.2) !important; } audio { width: 100% !important; margin-top: 10px !important; border-radius: 30px !important; }</style>", unsafe_allow_html=True)
 
-# 👑 मुख्य आलीशान हेडर हमेशा परमानेंट टॉप पर रहेगा
 st.markdown("<h1 style='text-align: center; color: #F59E0B; font-size: 32px; margin-bottom: 0px;'>⚖️ ALL IN ONE LAW AI</h1>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #94A3B8; font-size: 14px; margin-top: 5px;'>🛡️सुरक्षित स्वदेशी डिजिटल कानून बंकर</p>", unsafe_allow_html=True)
 st.markdown("<p style='text-align: center; color: #10B981; font-size: 13px; font-weight: bold; margin-top: -10px;'>👑 निर्माता:आशुतोष मिश्रा (प्रतापगढ़, उत्तर प्रदेश)</p>", unsafe_allow_html=True)
@@ -67,7 +63,7 @@ else:
     with col3:
         if st.button("⚖️  वकील साहब", use_container_width=True): st.session_state.current_portal = "वकील"; st.rerun()
     with col4:
-        if st.button("🏆 30 अभ्यास प्रश्न", use_container_width=True): st.session_state.current_portal = "क्विज़"; st.rerun()
+        if st.button("🏆 30 test quesions", use_container_width=True): st.session_state.current_portal = "क्विज़"; st.rerun()
 
     st.divider()
 
@@ -102,7 +98,7 @@ else:
                         if st.session_state.current_portal == "नागरिक":
                             system_role = f"भूमिका: आप भारतीय न्याय संहिता (BNS), 2023 के सहायक हैं। आम नागरिक को सरल '{st.session_state.app_lang}' में बिंदुवार समझाएं। {lang_instruction}"
                         elif st.session_state.current_portal == "पुलिस":
-                            system_role = f"भूमिका: आप पुलिस विभाग के कड़क एक्सपर्ट हैं। सीधे धारा, सजा और जेल की अवधि बिंदुवार बताएं। तुम्हें पूरा जवाब केवल '{st.session_state.app_lang}' भाषा में ही देना है। {lang_instruction}"
+                            system_role = f"भूमिका: आप पुलिस विभाग के कड़क एक्सपर्ट हैं। सीधे BNS धारा, सजा और जेल की अवधि बिंदुवार बताएं। तुम्हें पूरा जवाब केवल '{st.session_state.app_lang}' भाषा में ही देना है। {lang_instruction}"
                         else: 
                             system_role = f"भूमिका: आप सीनियर एडवोकेट हैं। कोर्ट रूम की पेशेवर भाषा में मुकदमे के दौरान मुख्य जिरह के कानूनी बिंदु '{st.session_state.app_lang}' में दें। {lang_instruction}"
                         with st.spinner("⚖️ आपके प्रश्न के अनुसार उत्तर खोजा जा रहा है भाई..."):
@@ -135,21 +131,19 @@ else:
                    
 st.divider()
 
-# 1. खुलने-बंद होने वाला बुलेटिन बोर्ड
 with st.expander("📢 आवश्यक जानकारी (देखने के लिए क्लिक करें)"):
     st.info("""
-    💡 **ज्ञान बढ़ाने के लिए 30 DPP क्विज़ अवश्य खेलें।** यह भारतीय न्याय का ऐप  है  
+    💡 **ज्ञान बढ़ाने के लिए 30 DPP क्विज़ अवश्य खेलें।** यह भारतीय न्याय का ऐप  है जिसे 15 वर्षीय युवा ने बनाया है। 
     
      **यह ऐप किस प्रकार चलता है?**
     ➡️ शुरुआत में आपको अपना नाम डालना है। नाम डालने के बाद, आप जिस हिसाब से सवाल पूछना चाहते हैं—जैसे **आम नागरिक के हिसाब से** , **पुलिस के हिसाब से**  या  वकील के हिसाब से — यह एआई (AI) आपको बिल्कुल उसी रूप में सटीक जवाब देगा । आपकी पसंदीदा भाषा में (13 भाषा)।
     """)
 
-# 2. खुलने-बंद होने वाला सुधार केंद्र (Report Section)
+
 with st.expander("🛠️ ऑल इन वॅन लॉ एआई सुधार केंद्र (Report An Error)"):
     import law_feedback
     law_feedback.show_report_section()
 
-# 3. खुलने-बंद होने वाला डिस्क्लेमर बॉक्स
 with st.expander("⚠️ महत्वपूर्ण कानूनी सूचना और अस्वीकरण (Disclaimer)"):
     st.markdown(
         """
