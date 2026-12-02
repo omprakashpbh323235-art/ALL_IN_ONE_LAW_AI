@@ -1,0 +1,33 @@
+/* नीचे दाईं ओर दिखने वाला लाल Streamlit बैज और अवतार छिपाने के लिए */
+[data-testid="stStatusWidget"],
+[data-testid="manage-app-button"],
+.viewerBadge_container__r5tak,
+.styles_viewerBadge__CvC9N,
+div[class*="viewerBadge"] {
+    visibility: hidden !important;
+    display: none !important;
+}
+
+/* ऊपर का हेडर, 'Fork' बटन, GitHub आइकन और तीन डॉट मेनू छिपाने के लिए */
+header[data-testid="stHeader"],
+#MainMenu {
+    visibility: hidden !important;
+    height: 0px !important;
+}
+
+/* नीचे का 'Made with Streamlit' फुटर छिपाने के लिए */
+footer {
+    visibility: hidden !important;
+    height: 0px !important;
+}
+
+/* ऊपर की खाली जगह को थोड़ा कम करने के लिए */
+.block-container {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1rem !important;
+}
+/* हेडिंग के बगल में दिखने वाला छोटा लिंक आइकन छिपाने के लिए */
+[data-testid="stHeaderActionElements"] {
+    display: none !important;
+}
+
